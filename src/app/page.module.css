@@ -1,0 +1,48 @@
+.appContainer {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--background);
+    position: relative;
+}
+
+/* Ambient glow effect in background */
+.appContainer::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 50%,
+            rgba(108, 92, 231, 0.06) 0%,
+            transparent 50%),
+        radial-gradient(ellipse at 80% 20%,
+            rgba(0, 210, 255, 0.04) 0%,
+            transparent 40%),
+        radial-gradient(ellipse at 60% 80%,
+            rgba(168, 85, 247, 0.04) 0%,
+            transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientShift 20s ease-in-out infinite alternate;
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes ambientShift {
+    0% {
+        transform: translate(0%, 0%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(2%, 1%) rotate(2deg);
+    }
+}
